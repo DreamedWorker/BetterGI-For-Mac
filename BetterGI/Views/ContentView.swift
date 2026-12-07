@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var selectedFeature: AppFeature = .main
+    @Environment(LogViewModel.self) private var logger
     
     @ViewBuilder
     var body: some View {

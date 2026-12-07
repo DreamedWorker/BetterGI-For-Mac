@@ -14,6 +14,7 @@ struct BetterGIApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(LogViewModel())
         }
         .defaultSize(width: 960, height: 640)
         .windowResizability(.contentMinSize)
