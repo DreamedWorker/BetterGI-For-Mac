@@ -9,8 +9,14 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var selectedFeature: AppFeature = .main
-    @Environment(LogViewModel.self) private var logger
+    @State private var logger: LogViewModel
+    @State private var commonViewModel: StartupViewModel
     
+    init(logger: LogViewModel = LogViewModel()) {
+        _logger = State(initialValue: logger)
+        _commonViewModel = State(initialValue: StartupViewModel(logger: logger))
+    }
+
     @ViewBuilder
     var body: some View {
         if !AppPreferences.isAppFirstOpen {
@@ -24,7 +30,14 @@ struct ContentView: View {
                     }
                     .navigationSplitViewColumnWidth(min: 180, ideal: 230, max: 250)
                 },
-                detail: {}
+                detail: {
+                    switch selectedFeature {
+                    case .main:
+                        StartupPage(shared: commonViewModel, logger: logger)
+                    case .realtimeTasks:
+                        Group {}
+                    }
+                }
             )
         } else {
             WelcomeView()
