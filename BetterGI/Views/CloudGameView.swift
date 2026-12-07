@@ -113,8 +113,9 @@ final class CloudGameWindowController: NSWindowController, NSWindowDelegate {
 
     init(onClose: @escaping (WKWebView) -> Void) {
         self.onClose = onClose
+        let initialSize = NSSize(width: 960, height: 540)
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 960, height: 540),
+            contentRect: NSRect(origin: .zero, size: initialSize),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
@@ -123,8 +124,12 @@ final class CloudGameWindowController: NSWindowController, NSWindowDelegate {
         window.title = "云·原神"
         window.isReleasedWhenClosed = false
         window.collectionBehavior.insert(.fullScreenPrimary)
-        window.contentViewController = NSHostingController(rootView: CloudGameView(browser: browser))
+        let hostingView = NSHostingView(rootView: CloudGameView(browser: browser))
+        // 由窗口管理尺寸，避免 WKWebView 的初始零尺寸覆盖窗口大小。
+        hostingView.sizingOptions = []
+        window.contentView = hostingView
         window.contentMinSize = NSSize(width: 640, height: 360)
+        window.setContentSize(initialSize)
         window.center()
         window.delegate = self
     }
