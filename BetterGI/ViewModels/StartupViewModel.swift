@@ -15,6 +15,7 @@ final class StartupViewModel {
     private let gateCaptureSource = GateCaptureSource()
     private let cloudCaptureSource = CloudCaptureSource()
     private let cloudDispatcher = TaskDispatcher()
+    @ObservationIgnored private var cloudWindow: CloudGameWindowController?
     let automation = AutomationSession()
 
     private enum CaptureTarget {
@@ -86,6 +87,20 @@ final class StartupViewModel {
     
     // MARK: - 定时取帧
 
+    func openCloudGame() {
+        if cloudWindow == nil {
+            cloudWindow = CloudGameWindowController { [weak self] webView in
+                guard let self else { return }
+                self.cloudWindow = nil
+                if case .cloud(let activeWebView) = self.session?.target, activeWebView === webView {
+                    self.requestStop()
+                }
+            }
+        }
+        cloudWindow?.showWindow(nil)
+        cloudWindow?.window?.makeKeyAndOrderFront(nil)
+    }
+
     /// 开始定时取帧，默认 50ms 一帧。
     @MainActor
     func startGate(cloudWebView: WKWebView? = nil) async {
@@ -100,7 +115,7 @@ final class StartupViewModel {
             }
             target = .wine(window)
         case .cloud:
-            guard let cloudWebView else {
+            guard let cloudWebView = cloudWebView ?? cloudWindow?.webView else {
                 logger.log("请先打开云原神窗口", level: .warning)
                 return
             }

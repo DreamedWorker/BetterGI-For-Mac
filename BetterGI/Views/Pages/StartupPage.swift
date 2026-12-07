@@ -128,9 +128,9 @@ struct StartupPage: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("在 BetterGI 的独立游戏窗口中登录并进入云原神。")
                 .font(.callout).foregroundStyle(.secondary)
-            Button("打开云原神窗口", systemImage: "arrow.up.forward.app") {  }
+            Button("打开云原神窗口", systemImage: "arrow.up.forward.app", action: shared.openCloudGame)
                 .buttonStyle(.borderedProminent).controlSize(.large)
-            Text("网页加载完成不代表游戏连接就绪；云游戏输入桥与就绪检测尚未接入。")
+            Text("进入游戏后，返回这里启动取帧。")
                 .font(.caption).foregroundStyle(.secondary)
         }
     }
