@@ -17,7 +17,7 @@
     },
   ],
   "files": [
-    { "kind": "folder", "path": "BetterGI", "target-membership": [ "BetterGI" ] },
+    { "kind": "folder", "path": "BetterGI", "opaque-folders": [ "Resource" ], "target-membership": [ "BetterGI" ] },
     {
       "kind": "group",
       "name": "Products",

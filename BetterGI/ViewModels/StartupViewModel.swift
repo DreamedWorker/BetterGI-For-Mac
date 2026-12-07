@@ -14,7 +14,8 @@ final class StartupViewModel {
     private let logger: LogViewModel
     private let gateCaptureSource = GateCaptureSource()
     private let cloudCaptureSource = CloudCaptureSource()
-    private let dispatcher = TaskDispatcher()
+    private let cloudDispatcher = TaskDispatcher()
+    let automation = AutomationSession()
 
     private enum CaptureTarget {
         case wine(SCWindow)
@@ -141,7 +142,14 @@ final class StartupViewModel {
         }
 
         guard session?.id == id else { return }
-        dispatcher.start(provider: provider)
+        switch target {
+        case .wine(let window):
+            automation.start(window: window, provider: provider) { [weak self] message, level in
+                self?.logger.log(message, level: level)
+            }
+        case .cloud:
+            cloudDispatcher.start(provider: provider)
+        }
         isRunning = true
         logger.log("已开始定时取帧（\(TaskDispatcher.defaultIntervalMilliseconds)ms 一帧）", level: .success)
     }
@@ -161,12 +169,13 @@ final class StartupViewModel {
         let pendingStart = startTask
         stopTask = Task {
             await pendingStart?.value
-            await dispatcher.stop()
             do {
                 switch session.target {
                 case .wine:
+                    await automation.stop()
                     try await gateCaptureSource.stop()
                 case .cloud:
+                    await cloudDispatcher.stop()
                     try await cloudCaptureSource.stop()
                 }
             } catch {

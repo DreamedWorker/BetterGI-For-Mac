@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "objects": {
+    "MapScaleButton": {
+      "type": "TemplateMatch",
+      "template": "MapScaleButton.png",
+      "roi": "rect(30 * s, 440 * s, 40 * s, 200 * s)",
+      "useMask": true,
+      "maskColor": "#000000"
+    },
+    "MapSettingsButton": {
+      "type": "TemplateMatch",
+      "template": "MapSettingsButton.png",
+      "roi": "rect(25 * s, 990 * s, 58 * s, 62 * s)"
+    }
+  }
+}
