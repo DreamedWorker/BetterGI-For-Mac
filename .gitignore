@@ -1,13 +1,89 @@
+# ============================================
+# macOS
+# ============================================
 .DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
 
-/dist/
-**/bin/
-**/obj/
+# Thumbnails
+Thumbs.db
+
+# ============================================
+# Xcode - 构建产物
+# ============================================
+build/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcarchive
+
+# Xcode - 用户状态
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+*.xcscmblueprint
+*.xccheckout
+
+# Xcode - 依赖管理产物
+*.moved-aside
+*.xccheckout
+*.xcworkspacedata
+
+# ============================================
+# Xcode - Playground
+# ============================================
+timeline.xctimeline
+playground.xcworkspace
+
+# ============================================
+# Swift Package Manager
+# ============================================
+.build/
+.swiftpm/
+
+# ============================================
+# 代码签名 & 密钥
+# ============================================
+*.cer
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.pem
+*.key
+*.keystore
+*.jks
+*.entitlements.bak
+
+# ============================================
+# 环境 & 本地配置
+# ============================================
+.env
+.env.local
+.env.*.local
+*.local
+*.xcconfig.local
+Config.local.xcconfig
+
+# ============================================
+# 日志 & 临时文件
+# ============================================
 *.log
-/native/BgiMacNative/build/
-
-.vs/
-.idea/
-*.user
-*.suo
+*.tmp
 *.swp
+*~
+*.bak
+*.orig
+
+# ============================================
+# 其他常见产物
+# ============================================
+*.hmap
+*.ipa
+*.app
+*.framework
+*.dylib
+*.a
