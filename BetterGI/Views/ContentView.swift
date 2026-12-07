@@ -35,7 +35,7 @@ struct ContentView: View {
                     case .main:
                         StartupPage(shared: commonViewModel, logger: logger)
                     case .realtimeTasks:
-                        Group {}
+                        RealtimeTaskPage(shared: commonViewModel)
                     }
                 }
             )
