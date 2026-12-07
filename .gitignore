@@ -27,6 +27,7 @@ xcuserdata/
 *.xcuserdatad/
 *.xcscmblueprint
 *.xccheckout
+*.xcworkspace
 
 # Xcode - 依赖管理产物
 *.moved-aside

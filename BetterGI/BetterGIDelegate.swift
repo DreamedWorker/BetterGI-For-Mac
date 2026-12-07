@@ -20,6 +20,10 @@ final class BetterGIDelegate: NSObject, NSApplicationDelegate {
             forEventClass: AEEventClass(kCoreEventClass),
             andEventID: AEEventID(kAEQuitApplication)
         )
+        
+        if !AppPermission.allGrantedBySystem {
+            AppPreferences.isAppFirstOpen = true
+        }
     }
     
     @objc private func handleQuitAppleEvent(
